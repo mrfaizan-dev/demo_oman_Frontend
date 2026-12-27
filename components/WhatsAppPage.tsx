@@ -30,6 +30,7 @@ import {
   validateScreenshotFile,
 } from '@/lib/wholesale-utils';
 import { BackendModal } from './BackendModal';
+import { FormattedAnswer } from './FormattedAnswer';
 import {
   ArrowLeft,
   Check,
@@ -956,14 +957,17 @@ export function WhatsAppPage() {
                           : 'rounded-tl-none bg-[#202C33] text-[#E9EDEF]'
                     }`}
                   >
-                    {msg.text && (
-                      <p
-                        dir={rtl ? 'rtl' : 'ltr'}
-                        className="whitespace-pre-wrap break-words text-[14.2px] leading-[1.42]"
-                      >
-                        {msg.text}
-                      </p>
-                    )}
+                    {msg.text &&
+                      (isUser || msg.kind === 'error' ? (
+                        <p
+                          dir={rtl ? 'rtl' : 'ltr'}
+                          className="whitespace-pre-wrap break-words text-[14.2px] leading-[1.42]"
+                        >
+                          {msg.text}
+                        </p>
+                      ) : (
+                        <FormattedAnswer text={msg.text} rtl={rtl} variant="dark" />
+                      ))}
 
                     {msg.products && msg.products.length > 0 && (
                       <div className="mt-2.5 space-y-2">

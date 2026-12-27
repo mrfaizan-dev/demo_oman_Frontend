@@ -14,6 +14,7 @@ import { isArabicText } from '@/lib/wholesale-utils';
 import { ProductCard } from './ProductCard';
 import { QuoteCard } from './QuoteCard';
 import { ScreenshotReviewCard } from './ScreenshotReviewCard';
+import { FormattedAnswer } from './FormattedAnswer';
 import {
   AlertCircle,
   Apple,
@@ -386,15 +387,19 @@ export function OrderDeskView({
                   {msg.text && (
                     <div
                       dir={rtl ? 'rtl' : 'ltr'}
-                      className={`max-w-[90%] whitespace-pre-wrap break-words text-[15px] leading-relaxed sm:max-w-[80%] ${
+                      className={`max-w-[90%] break-words text-[15px] leading-relaxed sm:max-w-[80%] ${
                         isUser
-                          ? 'rounded-2xl rounded-tr-sm bg-forest px-5 py-3 text-white shadow-sm'
+                          ? 'whitespace-pre-wrap rounded-2xl rounded-tr-sm bg-forest px-5 py-3 text-white shadow-sm'
                           : msg.kind === 'error'
-                            ? 'rounded-2xl rounded-tl-sm border border-danger/30 bg-danger-soft px-5 py-3 font-medium text-danger'
+                            ? 'whitespace-pre-wrap rounded-2xl rounded-tl-sm border border-danger/30 bg-danger-soft px-5 py-3 font-medium text-danger'
                             : 'vip-card rounded-2xl rounded-tl-sm border border-line bg-surface px-5 py-3.5 text-ink'
                       }`}
                     >
-                      {msg.text}
+                      {isUser || msg.kind === 'error' ? (
+                        msg.text
+                      ) : (
+                        <FormattedAnswer text={msg.text} rtl={rtl} variant="light" />
+                      )}
                     </div>
                   )}
 
