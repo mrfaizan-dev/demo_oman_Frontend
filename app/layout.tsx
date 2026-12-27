@@ -1,27 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Fraunces, Plus_Jakarta_Sans, Noto_Sans_Arabic } from 'next/font/google';
 import './globals.css';
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const notoArabic = Noto_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-noto-arabic',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Wholesale Souq Order Desk',
@@ -42,18 +20,31 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#F7F5F0',
+  themeColor: '#F3F6F4',
   width: 'device-width',
   initialScale: 1,
 };
 
+const GOOGLE_FONTS_HREF =
+  'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${fraunces.variable} ${jakarta.variable} ${notoArabic.variable}`}
-    >
-      <body className="bg-canvas text-ink antialiased selection:bg-forest/15 selection:text-forest" suppressHydrationWarning>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* Load fonts at runtime to avoid Next 15 next/font/google regex crash on Vercel */}
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
+      <body
+        className="bg-canvas text-ink antialiased selection:bg-forest/15 selection:text-forest"
+        suppressHydrationWarning
+      >
         {children}
       </body>
     </html>

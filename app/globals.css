@@ -29,6 +29,9 @@
 
 :root {
   color-scheme: light;
+  --font-fraunces: 'Fraunces';
+  --font-jakarta: 'Plus Jakarta Sans';
+  --font-noto-arabic: 'Noto Sans Arabic';
 }
 
 html,
