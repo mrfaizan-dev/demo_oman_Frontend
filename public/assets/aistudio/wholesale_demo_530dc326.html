@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071511">
+  <meta name="description" content="Wholesale Souq bilingual AI order assistant demo by Alais X">
+  <title>Wholesale Souq | Zia AI Demo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071511;--panel:#0c2119;--panel2:#10291f;--line:rgba(186,220,197,.13);--muted:#9bb6a5;--text:#eff8f1;--green:#77dda5;--green2:#2eaa73;--gold:#e0c98d;--red:#ffaaa0;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 8% 0%,rgba(48,145,94,.18),transparent 34%),radial-gradient(ellipse at 100% 90%,rgba(176,145,75,.09),transparent 30%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+    .shell{width:min(1560px,calc(100% - 36px));margin:auto;padding:20px 0 28px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:17px}.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#b1edc1,#399467);color:#092418;font-weight:950;font-size:22px;box-shadow:0 8px 26px rgba(74,196,129,.18)}.brand h1{font-size:17px;line-height:1.25;margin:0;font-weight:800}.brand h1 span{color:#8cb99b;font-size:14px}.brand p{font-size:11px;color:var(--muted);margin:3px 0 0}.top-actions{display:flex;align-items:center;gap:9px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#d0e8d7;background:rgba(10,31,22,.62);font-size:11px;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(105,213,155,.1)}.dot.off{background:var(--gold);box-shadow:0 0 0 4px rgba(223,200,135,.1)}.small-btn{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#d3e3d8;padding:8px 11px;border-radius:10px;font-size:11px}.small-btn:hover,.ghost-btn:hover{border-color:rgba(105,213,155,.42);color:#fff}
+    .layout{display:grid;grid-template-columns:268px minmax(0,1fr) 292px;gap:14px;align-items:stretch;min-height:calc(100vh - 115px)}.side,.chat-panel,.cart-panel{border:1px solid var(--line);background:linear-gradient(160deg,rgba(15,39,29,.96),rgba(8,26,19,.96));border-radius:21px;box-shadow:var(--shadow);min-width:0}.side{padding:19px 17px;display:flex;flex-direction:column}.eyebrow{color:var(--green);font-size:9px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.side h2{font-size:20px;line-height:1.25;letter-spacing:-.03em;margin:9px 0 8px}.muted{color:var(--muted)}.side-intro{font-size:12px;color:var(--muted);margin:0 0 17px}.feature{display:flex;gap:10px;padding:11px 0;border-top:1px solid var(--line)}.feature-num{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(105,213,155,.12);color:var(--green);font-size:11px;font-weight:850}.feature strong{display:block;font-size:12px;margin-bottom:2px}.feature span{display:block;color:var(--muted);font-size:10px}.side-note{margin-top:auto;border:1px solid rgba(223,200,135,.18);background:rgba(223,200,135,.055);border-radius:12px;padding:11px;color:#d7ceae;font-size:10px}.side-note strong{display:block;color:var(--gold);font-size:11px;margin-bottom:3px}
+    .chat-panel{display:flex;flex-direction:column;overflow:hidden;min-height:640px}.chat-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 17px;border-bottom:1px solid var(--line)}.assistant-id{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:37px;height:37px;border:1px solid rgba(105,213,155,.25);border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#194a35,#0d2c20);color:var(--green);font-weight:900}.assistant-id strong{font-size:13px;display:block}.assistant-id span{font-size:10px;color:var(--muted);display:block}.head-right{display:flex;align-items:center;gap:8px}.messages{flex:1;min-height:440px;overflow:auto;display:flex;flex-direction:column;gap:13px;padding:18px;scroll-behavior:smooth}.welcome{max-width:720px;border:1px solid rgba(105,213,155,.18);background:linear-gradient(140deg,rgba(39,91,63,.27),rgba(13,38,27,.48));border-radius:17px;padding:17px}.welcome-tag{color:var(--green);font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.welcome h3{font-size:18px;margin:7px 0 5px}.welcome p{margin:0;color:#b5cbbc;font-size:12px}.quick-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.quick{cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:7px 10px;background:rgba(255,255,255,.035);color:#d7e9dc;font-size:10px;transition:.15s}.quick:hover{border-color:rgba(105,213,155,.48);background:rgba(105,213,155,.09)}.section-label{margin:5px 0 -5px;color:#9ebba8;text-transform:uppercase;font-size:9px;font-weight:800;letter-spacing:.12em}.message{max-width:min(82%,740px);border-radius:15px;padding:11px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.message.bot{align-self:flex-start;background:#122b20;border:1px solid rgba(171,212,186,.1);border-top-left-radius:5px;color:#e8f4ea}.message.user{align-self:flex-end;background:linear-gradient(145deg,#256f4b,#1f5b40);border:1px solid rgba(127,223,164,.2);border-top-right-radius:5px;color:#f1fff5}.message.error{color:#ffd3cd;border-color:rgba(255,156,146,.3);background:rgba(83,32,28,.45)}
+    .product-grid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(174px,1fr));gap:9px}.product-card{min-width:0;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:rgba(255,255,255,.028);transition:transform .16s,border-color .16s}.product-card:hover{transform:translateY(-2px);border-color:rgba(105,213,155,.34)}.product-card img{width:100%;height:118px;object-fit:cover;background:#183326;display:block}.product-placeholder{height:76px;display:grid;place-items:center;background:linear-gradient(135deg,#173827,#10271e);font-size:27px}.product-content{padding:10px}.product-name{font-size:11px;line-height:1.4;font-weight:800;min-height:31px}.product-pack{font-size:9px;color:var(--muted);margin-top:4px;min-height:14px}.product-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px}.price{font-size:13px;color:var(--gold);font-weight:900;white-space:nowrap}.stock{font-size:8px;text-align:right;color:#a9c2b2}.stock.unknown{color:#dfc887}.stock.unavailable{color:var(--red)}.product-actions{display:flex;gap:6px;margin-top:9px}.product-actions button,.product-actions a{flex:1;min-width:0;cursor:pointer;text-align:center;text-decoration:none;border:1px solid rgba(105,213,155,.22);background:rgba(105,213,155,.07);border-radius:8px;padding:7px 5px;color:#d8f2df;font-size:9px}.product-actions button:disabled{opacity:.4;cursor:not-allowed}.product-actions a{border-color:var(--line);background:rgba(255,255,255,.03);color:#cfddd3}
+    .ocr-panel,.quote-card{width:100%;border:1px solid rgba(223,200,135,.22);background:rgba(223,200,135,.045);border-radius:14px;padding:13px}.ocr-panel h4,.quote-card h4{margin:0 0 5px;color:var(--gold);font-size:12px}.ocr-panel>p,.quote-card>p{margin:0 0 9px;color:#c9c1a5;font-size:10px}.ocr-row{padding:10px 0;border-top:1px solid rgba(223,200,135,.12)}.ocr-row strong{font-size:11px}.ocr-row .sub{color:var(--muted);font-size:9px;margin-top:3px}.candidate{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px;margin-top:6px;background:rgba(0,0,0,.13);border-radius:8px}.candidate span{font-size:10px}.candidate button{cursor:pointer;border:1px solid rgba(105,213,155,.25);color:#c7f2d4;background:rgba(105,213,155,.08);border-radius:7px;padding:5px 8px;font-size:9px}.quote-lines{display:grid;gap:5px;margin:8px 0}.quote-line{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#dce9df}.quote-total{border-top:1px solid rgba(223,200,135,.19);padding-top:8px;margin-top:8px;display:flex;justify-content:space-between;font-weight:850;color:#f4dfaa;font-size:13px}
+    .typing{padding:0 18px 10px;color:var(--muted);font-size:10px}.composer-wrap{border-top:1px solid var(--line);padding:12px 15px 13px;background:rgba(3,15,10,.3)}.composer{display:flex;align-items:flex-end;gap:8px;border:1px solid rgba(159,204,175,.19);background:rgba(4,18,12,.72);border-radius:14px;padding:7px}.composer textarea{flex:1;resize:none;outline:none;border:0;background:transparent;color:var(--text);padding:8px 6px;min-height:39px;max-height:112px;font-size:12px}.composer textarea::placeholder{color:#789283}.attach-btn,.send-btn{cursor:pointer;border:0;border-radius:10px;padding:9px 11px;font-size:10px;font-weight:800;white-space:nowrap}.attach-btn{color:#d2e1d6;background:rgba(255,255,255,.06);border:1px solid var(--line)}.send-btn{color:#052114;background:linear-gradient(145deg,#8ce1ad,#53c486);min-width:68px}.attach-btn:disabled,.send-btn:disabled{opacity:.4;cursor:not-allowed}.composer-foot{display:flex;justify-content:space-between;gap:10px;color:#809b89;font-size:9px;padding:7px 3px 0}
+    .cart-panel{padding:16px;display:flex;flex-direction:column;gap:12px}.cart-head{display:flex;align-items:center;justify-content:space-between}.cart-head h3{margin:0;font-size:14px}.count{background:rgba(105,213,155,.13);color:var(--green);padding:3px 8px;border-radius:999px;font-size:9px;font-weight:800}.cart-empty{border:1px dashed rgba(155,182,165,.23);border-radius:12px;padding:17px 10px;text-align:center;color:var(--muted);font-size:10px}.cart-items{display:grid;gap:8px;max-height:250px;overflow:auto}.cart-item{border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:10px;padding:9px}.cart-item strong{display:block;font-size:10px;line-height:1.4}.cart-item small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.qty-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}.qty-controls{display:flex;align-items:center;gap:7px}.qty-controls button{width:23px;height:23px;cursor:pointer;border:1px solid var(--line);border-radius:7px;background:rgba(105,213,155,.08);font-weight:900;color:#d9f1e0}.qty-controls span{font-size:10px;font-weight:800;min-width:14px;text-align:center}.remove-btn{border:0;background:transparent;color:#d7a9a1;cursor:pointer;font-size:9px}.field-label{display:block;color:#a9c2b2;font-size:9px;font-weight:800;margin-bottom:4px}.field{width:100%;border:1px solid var(--line);border-radius:9px;background:rgba(0,0,0,.15);color:var(--text);padding:9px 10px;font-size:10px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cart-actions{display:grid;gap:7px;margin-top:auto}.primary-btn,.secondary-btn{cursor:pointer;border-radius:9px;padding:10px 11px;font-weight:850;font-size:10px}.primary-btn{border:0;color:#062315;background:linear-gradient(145deg,#8ce1ad,#53c486)}.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#d5e5d9}.primary-btn:disabled,.secondary-btn:disabled{opacity:.4;cursor:not-allowed}.cart-note{border-top:1px solid var(--line);padding-top:9px;color:#899f90;font-size:9px}.hidden{display:none!important}.toast{position:fixed;z-index:20;left:50%;bottom:18px;transform:translateX(-50%);background:#1a3929;color:#eaf8ee;border:1px solid rgba(105,213,155,.25);border-radius:11px;padding:9px 14px;font-size:11px;box-shadow:var(--shadow);max-width:calc(100% - 24px);text-align:center}
+    @media(max-width:1180px){.layout{grid-template-columns:235px minmax(0,1fr)}.cart-panel{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}.cart-head,.cart-note{grid-column:1/-1}.cart-items{max-height:180px}.cart-actions{margin-top:0}}
+    @media(max-width:760px){.shell{width:calc(100% - 18px);padding-top:11px}.topbar{align-items:flex-start}.top-actions .pill{display:none}.layout{grid-template-columns:1fr}.side{display:none}.chat-panel{min-height:72vh}.messages{min-height:54vh;padding:13px}.chat-head{padding:12px}.message{max-width:95%}.cart-panel{display:flex;grid-column:auto}.cart-items{max-height:220px}.composer-wrap{padding:9px}.attach-btn{padding:9px}.attach-btn span{display:none}.composer-foot{font-size:8px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:390px){.brand h1{font-size:14px}.brand h1 span{font-size:11px}.small-btn{padding:7px 8px}.product-grid{grid-template-columns:1fr 1fr}.product-card img{height:92px}.form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="logo">W</div><div><h1>Wholesale Souq <span>سوق الجملة</span></h1><p>Bilingual AI order assistant · A demo by Alais X</p></div></div>
+      <div class="top-actions"><div class="pill"><i class="dot off" id="statusDot"></i><span id="catalogueStatus">Checking local catalogue…</span></div><button class="small-btn" id="newChatBtn" type="button">New chat ↺</button></div>
+    </header>
+
+    <section class="layout">
+      <aside class="side">
+        <div class="eyebrow">A simpler order experience</div>
+        <h2>From product questions to a clear order draft.</h2>
+        <p class="side-intro">A bilingual assistant built around the way Wholesale Souq customers ask for produce, pack sizes and delivery.</p>
+        <div class="feature"><div class="feature-num">01</div><div><strong>Find the right products</strong><span>Search 142 catalogue items in Arabic or English.</span></div></div>
+        <div class="feature"><div class="feature-num">02</div><div><strong>Read order screenshots</strong><span>Extract possible items and ask the customer to confirm.</span></div></div>
+        <div class="feature"><div class="feature-num">03</div><div><strong>Prepare an order quote</strong><span>Calculate line totals using the supplied OMR catalogue prices.</span></div></div>
+        <div class="feature"><div class="feature-num">04</div><div><strong>Support every customer</strong><span>Handle common delivery, quality and bulk-order questions.</span></div></div>
+        <div class="side-note"><strong>Demo transparency</strong>Quotes are drafts only. The WhatsApp, Shopify order, live market-price and staff-alert integrations are not connected.</div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Wholesale Souq AI assistant">
+        <header class="chat-head">
+          <div class="assistant-id"><div class="avatar">Z</div><div><strong>Zia · Wholesale Souq Assistant</strong><span>Arabic & English · Catalogue-backed answers</span></div></div>
+          <div class="head-right"><div class="pill"><i class="dot"></i>Demo mode</div></div>
+        </header>
+        <div class="messages" id="messages" aria-live="polite">
+          <div class="welcome" id="welcomeCard">
+            <div class="welcome-tag">Welcome · حياك الله</div>
+            <h3>How can I help with your order?</h3>
+            <p>Ask about fruit, vegetables, pack sizes or prices. You can also write your order naturally or upload a screenshot.</p>
+            <div class="section-label">Explore the catalogue</div>
+            <div class="quick-grid">
+              <button class="quick" data-action="chat" data-prompt="السلام عليكم، أريد خيارات التفاح وأسعارها.">🍎 Apple options</button>
+              <button class="quick" data-action="chat" data-prompt="Show me banana options and pack sizes.">🍌 Bananas</button>
+              <button class="quick" data-action="chat" data-prompt="أريد خيارات الطماطم والبصل.">🍅 Tomatoes & onions</button>
+              <button class="quick" data-action="chat" data-prompt="Show me fruit options from the catalogue.">🍇 Fruits</button>
+              <button class="quick" data-action="chat" data-prompt="Show me vegetable options from the catalogue.">🥦 Vegetables</button>
+              <button class="quick" data-action="chat" data-prompt="Show me separately listed half-box and half-carton options.">½ Half-box options</button>
+              <button class="quick" data-action="chat" data-prompt="Show me full carton options only.">📦 Full cartons</button>
+              <button class="quick" data-action="browse">🛒 Browse catalogue</button>
+            </div>
+            <div class="section-label">Ordering and customer support</div>
+            <div class="quick-grid">
+              <button class="quick" data-action="chat" data-prompt="أريد 2 كرتون طماطم و1 كيس بصل. ساعدني في تجهيز الطلب.">🧾 Start an order</button>
+              <button class="quick" data-action="screenshot">📷 Read order screenshot</button>
+              <button class="quick" data-action="chat" data-prompt="وصلني منتج تالف، كيف أقدم شكوى؟">⚠️ Damaged item</button>
+              <button class="quick" data-action="chat" data-prompt="I received the wrong item. How can I request a return or review?">↩️ Return / wrong item</button>
+              <button class="quick" data-action="chat" data-prompt="هل التوصيل متوفر إلى مسقط وبركاء؟ وما رسوم التوصيل؟">🚚 Delivery fees</button>
+              <button class="quick" data-action="chat" data-prompt="I manage a restaurant and need regular wholesale supply. What details do you need?">🏨 Restaurant / hotel</button>
+              <button class="quick" data-action="chat" data-prompt="I want to place a bulk order for a hotel. Can you guide me?">🏢 Bulk enquiry</button>
+              <button class="quick" data-action="chat" data-prompt="Can I speak to the Wholesale Souq team? Please share the store contact details.">☎️ Contact the store</button>
+            </div>
+          </div>
+        </div>
+        <div class="typing hidden" id="typing">Zia is checking the catalogue…</div>
+        <div class="composer-wrap">
+          <div class="composer">
+            <input class="hidden" type="file" id="screenshotInput" accept="image/png,image/jpeg,image/webp,image/heic,image/heif">
+            <button class="attach-btn" id="attachBtn" type="button" title="Upload order screenshot">＋ <span>Screenshot</span></button>
+            <textarea id="messageInput" rows="1" placeholder="Write your message… / اكتب رسالتك هنا"></textarea>
+            <button class="send-btn" id="sendBtn" type="button">Send ↑</button>
+          </div>
+          <div class="composer-foot"><span>Listed catalogue prices · OMR</span><span>Demo only · No real order is submitted</span></div>
+        </div>
+      </section>
+
+      <aside class="cart-panel" aria-label="Order draft">
+        <div class="cart-head"><h3>Order draft</h3><span class="count" id="cartCount">0 items</span></div>
+        <div id="cartEmpty" class="cart-empty">Your draft is empty.<br>Use “Add to order” on a product card.</div>
+        <div id="cartItems" class="cart-items"></div>
+        <div>
+          <label class="field-label" for="cityInput">Delivery area</label>
+          <input class="field" id="cityInput" placeholder="e.g. Muscat, Barka, Seeb">
+        </div>
+        <div class="form-grid">
+          <div><label class="field-label" for="customerName">Customer name (optional)</label><input class="field" id="customerName" placeholder="Name"></div>
+          <div><label class="field-label" for="customerPhone">Phone (optional)</label><input class="field" id="customerPhone" type="tel" placeholder="Phone"></div>
+        </div>
+        <div id="quotePreview" class="quote-card hidden"></div>
+        <div id="draftResult" class="side-note hidden"></div>
+        <div class="cart-actions">
+          <button class="primary-btn" id="quoteBtn" type="button" disabled>Calculate order quote</button>
+          <button class="secondary-btn" id="draftBtn" type="button" disabled>Prepare demo order draft</button>
+          <button class="secondary-btn" id="clearCartBtn" type="button" disabled>Clear draft</button>
+        </div>
+        <div class="cart-note">Muscat/Barka uses a 2.900 OMR demo delivery rule. Other areas need store confirmation. No order is sent or submitted.</div>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const configuredBase = (window.WHOLESALE_API_BASE_URL || '').trim();
+    const queryBase = new URLSearchParams(window.location.search).get('api') || '';
+    const localFrontendPorts = new Set(['3000', '3001', '5173', '5500', '8080']);
+    const isLocalFrontend = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+      && localFrontendPorts.has(window.location.port);
+    // When the UI is served by a local frontend dev server (Vite/Next/Live Server),
+    // API calls must go to FastAPI's default demo port instead of the frontend port.
+    const detectedBase = isLocalFrontend
+      ? `${window.location.protocol}//${window.location.hostname}:8800`
+      : window.location.origin;
+    const API_BASE = (configuredBase || queryBase || detectedBase).replace(/\/+$/, '');
+    const API = {
+      health: `${API_BASE}/health`, info: `${API_BASE}/demo/info`, catalogue: `${API_BASE}/catalogue/status`,
+      products: `${API_BASE}/products?limit=24`, search: q => `${API_BASE}/products/search?q=${encodeURIComponent(q)}&limit=10`,
+      chat: `${API_BASE}/chat`, result: id => `${API_BASE}/result/${encodeURIComponent(id)}`,
+      screenshot: `${API_BASE}/orders/parse-screenshot`, quote: `${API_BASE}/orders/quote`, draft: `${API_BASE}/orders/draft`
+    };
+    const $ = id => document.getElementById(id);
+    const messages = $('messages'), input = $('messageInput'), sendBtn = $('sendBtn'), attachBtn = $('attachBtn');
+    const fileInput = $('screenshotInput'), typing = $('typing'), welcome = $('welcomeCard');
+    const cart = new Map();
+    let threadId = makeId(), busy = false, screenshotEnabled = false, toastTimer = null, latestQuote = null;
+
+    function makeId() {
+      return window.crypto && typeof window.crypto.randomUUID === 'function'
+        ? window.crypto.randomUUID() : `ws-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    }
+    function showToast(text) {
+      const el = $('toast'); el.textContent = text; el.classList.remove('hidden');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+    function scrollBottom() { messages.scrollTop = messages.scrollHeight; }
+    function appendMessage(text, type = 'bot', isError = false) {
+      welcome?.classList.add('hidden');
+      const bubble = document.createElement('div'); bubble.className = `message ${type}${isError ? ' error' : ''}`;
+      bubble.textContent = String(text || '');
+      bubble.dir = /[\u0600-\u06FF]/.test(bubble.textContent) ? 'rtl' : 'auto';
+      messages.appendChild(bubble); scrollBottom(); return bubble;
+    }
+    async function apiFetch(url, options = {}) {
+      let response;
+      try {
+        response = await fetch(url, { ...options, headers: { Accept: 'application/json', ...(options.headers || {}) } });
+      } catch (error) {
+        throw new Error(`Cannot reach the backend at ${API_BASE}. Check that FastAPI is running.`);
+      }
+      let payload = {};
+      try { payload = await response.json(); } catch { payload = {}; }
+      if (!response.ok) throw new Error(`${payload.detail || payload.error || `Request failed (${response.status}).`} [${response.status}: ${url}]`);
+      return payload;
+    }
+    function safeHttpsUrl(value) {
+      try { const url = new URL(value); return url.protocol === 'https:' ? url.href : ''; }
+      catch { return ''; }
+    }
+    function formatOMR(value) {
+      const num = Number(value);
+      return Number.isFinite(num) ? `${num.toFixed(3)} OMR` : 'Price needs confirmation';
+    }
+    function productStock(product) {
+      if (product.available === true) return ['Marked available in file · confirm', 'unknown'];
+      if (product.available === false) return ['Marked unavailable in file', 'unavailable'];
+      return ['Availability confirmation needed', 'unknown'];
+    }
+    function renderProducts(products, heading = '') {
+      if (!Array.isArray(products) || !products.length) return;
+      if (heading) {
+        const label = document.createElement('div'); label.className = 'section-label'; label.textContent = heading; messages.appendChild(label);
+      }
+      const grid = document.createElement('div'); grid.className = 'product-grid';
+      products.forEach(product => {
+        const card = document.createElement('article'); card.className = 'product-card';
+        const imgUrl = safeHttpsUrl(product.image_url);
+        if (imgUrl) {
+          const img = document.createElement('img'); img.src = imgUrl; img.alt = product.name || 'Wholesale Souq product'; img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer'; img.onerror = () => { const place = document.createElement('div'); place.className = 'product-placeholder'; place.textContent = '🥬'; img.replaceWith(place); };
+          card.appendChild(img);
+        } else { const place = document.createElement('div'); place.className = 'product-placeholder'; place.textContent = '🥬'; card.appendChild(place); }
+        const body = document.createElement('div'); body.className = 'product-content';
+        const name = document.createElement('div'); name.className = 'product-name'; name.textContent = product.name || 'Store product';
+        const pack = document.createElement('div'); pack.className = 'product-pack';
+        pack.textContent = `${product.pack_size || product.category || 'Store pack'}${product.is_half_box ? ' · Half pack' : ''}`;
+        const meta = document.createElement('div'); meta.className = 'product-meta';
+        const price = document.createElement('div'); price.className = 'price'; price.textContent = formatOMR(product.price_omr);
+        const stock = document.createElement('div'); const stockInfo = productStock(product); stock.className = `stock ${stockInfo[1]}`; stock.textContent = stockInfo[0];
+        meta.append(price, stock);
+        const actions = document.createElement('div'); actions.className = 'product-actions';
+        const add = document.createElement('button'); add.type = 'button'; add.textContent = 'Add to order';
+        add.disabled = product.available === false || !product.id;
+        add.addEventListener('click', () => addToCart(product, 1)); actions.appendChild(add);
+        const url = safeHttpsUrl(product.product_url);
+        if (url) { const link = document.createElement('a'); link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'View item'; actions.appendChild(link); }
+        body.append(name, pack, meta, actions); card.appendChild(body); grid.appendChild(card);
+      });
+      messages.appendChild(grid); scrollBottom();
+    }
+    function addToCart(product, quantity = 1) {
+      if (!product || !product.id || product.available === false) return;
+      const existing = cart.get(String(product.id));
+      const next = Math.min(1000, (existing?.quantity || 0) + quantity);
+      cart.set(String(product.id), { product, quantity: next });
+      latestQuote = null; renderCart(); $('quotePreview').classList.add('hidden'); $('draftResult').classList.add('hidden');
+      showToast('Added to your draft. Please confirm pack size and availability with the store.');
+    }
+    function renderCart() {
+      const container = $('cartItems'); container.replaceChildren();
+      let count = 0; for (const item of cart.values()) count += item.quantity;
+      $('cartCount').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+      $('cartEmpty').classList.toggle('hidden', cart.size > 0);
+      $('quoteBtn').disabled = cart.size === 0 || busy; $('draftBtn').disabled = cart.size === 0 || !latestQuote || busy;
+      $('clearCartBtn').disabled = cart.size === 0 || busy;
+      for (const [id, item] of cart.entries()) {
+        const row = document.createElement('div'); row.className = 'cart-item';
+        const title = document.createElement('strong'); title.textContent = item.product.name;
+        const sub = document.createElement('small'); sub.textContent = `${formatOMR(item.product.price_omr)} · ${item.product.pack_size || 'Store pack'}`;
+        const controls = document.createElement('div'); controls.className = 'qty-row';
+        const qty = document.createElement('div'); qty.className = 'qty-controls';
+        const minus = document.createElement('button'); minus.type = 'button'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Decrease quantity');
+        minus.addEventListener('click', () => changeQuantity(id, -1));
+        const value = document.createElement('span'); value.textContent = String(item.quantity);
+        const plus = document.createElement('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Increase quantity');
+        plus.addEventListener('click', () => changeQuantity(id, 1));
+        qty.append(minus, value, plus);
+        const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'remove-btn'; remove.textContent = 'Remove'; remove.addEventListener('click', () => { cart.delete(id); latestQuote = null; renderCart(); $('quotePreview').classList.add('hidden'); });
+        controls.append(qty, remove); row.append(title, sub, controls); container.appendChild(row);
+      }
+    }
+    function changeQuantity(id, change) {
+      const item = cart.get(id); if (!item) return;
+      const quantity = item.quantity + change;
+      if (quantity <= 0) cart.delete(id); else item.quantity = Math.min(1000, quantity);
+      latestQuote = null; renderCart(); $('quotePreview').classList.add('hidden'); $('draftResult').classList.add('hidden');
+    }
+    async function pollResult(taskId) {
+      const end = Date.now() + 90000;
+      while (Date.now() < end) {
+        const result = await apiFetch(API.result(taskId));
+        if (result.status === 'Completed') return result.data || {};
+        if (result.status === 'Failed') throw new Error(result.error || 'The assistant could not complete this message.');
+        await new Promise(resolve => setTimeout(resolve, 550));
+      }
+      throw new Error('The reply took too long. Please try again.');
+    }
+    async function sendMessage(prefill = null) {
+      const text = String(prefill ?? input.value).trim();
+      if (!text || busy) return;
+      setBusy(true); appendMessage(text, 'user'); input.value = ''; input.style.height = 'auto';
+      typing.textContent = 'Zia is checking the request and store catalogue…'; typing.classList.remove('hidden');
+      try {
+        const task = await apiFetch(API.chat, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query: text, thread_id: threadId }) });
+        const result = await pollResult(task.Task_ID);
+        appendMessage(result.Answer || 'Here is the available information.');
+        if (Array.isArray(result.Products) && result.Products.length) renderProducts(result.Products, 'Matching products from the store catalogue');
+        if (result.Quote) renderQuoteCard(result.Quote);
+      } catch (error) { appendMessage(error.message || 'Something went wrong.', 'bot', true); }
+      finally { typing.classList.add('hidden'); setBusy(false); input.focus(); }
+    }
+    async function browseProducts() {
+      if (busy) return;
+      setBusy(true); appendMessage('Show me the store catalogue.', 'user');
+      typing.textContent = 'Loading catalogue products…'; typing.classList.remove('hidden');
+      try {
+        const result = await apiFetch(API.products);
+        appendMessage('Here are some products from the supplied Wholesale Souq catalogue. Ask me for a specific item, country of origin or pack size to narrow the options.');
+        renderProducts(result.Products || [], 'Catalogue products');
+      } catch (error) { appendMessage(error.message, 'bot', true); }
+      finally { typing.classList.add('hidden'); setBusy(false); }
+    }
+    async function uploadScreenshot(file) {
+      if (!file || busy) return;
+      const valid = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'];
+      const extValid = /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name || '');
+      if (!valid.includes(file.type) && !extValid) { showToast('Choose a JPG, PNG, WebP or HEIC screenshot.'); fileInput.value = ''; return; }
+      if (file.size > 8 * 1024 * 1024) { showToast('The image must be 8 MB or smaller.'); fileInput.value = ''; return; }
+      setBusy(true); appendMessage(`Order screenshot uploaded: ${file.name}`, 'user');
+      typing.textContent = 'Reading visible order rows and checking catalogue matches…'; typing.classList.remove('hidden');
+      try {
+        const form = new FormData(); form.append('file', file);
+        const result = await apiFetch(API.screenshot, { method: 'POST', body: form });
+        renderScreenshotResult(result);
+      } catch (error) { appendMessage(error.message || 'Screenshot reading failed.', 'bot', true); }
+      finally { typing.classList.add('hidden'); setBusy(false); fileInput.value = ''; }
+    }
+    function renderScreenshotResult(result) {
+      const panel = document.createElement('section'); panel.className = 'ocr-panel';
+      const title = document.createElement('h4'); title.textContent = 'Screenshot review · مراجعة الطلب';
+      const note = document.createElement('p'); note.textContent = 'Suggested readings only. Confirm every product, quantity and pack size before adding it to the draft.';
+      panel.append(title, note);
+      const items = Array.isArray(result.items) ? result.items : [];
+      if (!items.length) { const empty = document.createElement('div'); empty.className = 'ocr-row'; empty.textContent = result.overall_note || 'No clear product rows were found in this image.'; panel.appendChild(empty); }
+      items.forEach((item, index) => {
+        const row = document.createElement('div'); row.className = 'ocr-row';
+        const heading = document.createElement('strong'); heading.textContent = `${index + 1}. ${item.screenshot_product_text || 'Unclear product'}`;
+        const sub = document.createElement('div'); sub.className = 'sub';
+        sub.textContent = `Quantity: ${item.quantity ?? 'Please confirm'} · Pack: ${item.pack_size || 'Please confirm'} · Read confidence: ${Math.round((Number(item.extraction_confidence) || 0) * 100)}%`;
+        row.append(heading, sub);
+        const matches = Array.isArray(item.catalogue_matches) ? item.catalogue_matches : [];
+        matches.forEach(product => {
+          const candidate = document.createElement('div'); candidate.className = 'candidate';
+          const detail = document.createElement('span'); detail.textContent = `${product.name} · ${formatOMR(product.price_omr)}`;
+          const button = document.createElement('button'); button.type = 'button'; button.textContent = item.quantity ? `Add ×${item.quantity}` : 'Confirm quantity first';
+          button.disabled = !item.quantity || product.available === false;
+          button.addEventListener('click', () => addToCart(product, item.quantity));
+          candidate.append(detail, button); row.appendChild(candidate);
+        });
+        if (!matches.length) { const noMatch = document.createElement('div'); noMatch.className = 'sub'; noMatch.textContent = 'No reliable catalogue match. Please check the item name manually.'; row.appendChild(noMatch); }
+        panel.appendChild(row);
+      });
+      const footer = document.createElement('div'); footer.className = 'sub'; footer.style.marginTop = '8px'; footer.textContent = 'No order was created or submitted.'; panel.appendChild(footer);
+      messages.appendChild(panel); scrollBottom();
+    }
+    function renderQuoteCard(quote) {
+      const card = document.createElement('section'); card.className = 'quote-card';
+      const heading = document.createElement('h4'); heading.textContent = 'Order quote · مسودة الحساب';
+      const intro = document.createElement('p'); intro.textContent = 'Calculated from catalogue product IDs and quantities. This is not an order confirmation.';
+      const lines = document.createElement('div'); lines.className = 'quote-lines';
+      (quote.items || []).forEach(item => {
+        const row = document.createElement('div'); row.className = 'quote-line';
+        const left = document.createElement('span'); left.textContent = `${item.quantity} × ${item.name}`;
+        const right = document.createElement('strong'); right.textContent = `${item.line_total_omr} OMR`;
+        row.append(left, right); lines.appendChild(row);
+      });
+      const subtotal = document.createElement('div'); subtotal.className = 'quote-line'; subtotal.textContent = `Subtotal: ${quote.subtotal_omr} OMR`;
+      const delivery = document.createElement('div'); delivery.className = 'quote-line'; delivery.textContent = quote.delivery_fee_omr == null ? 'Delivery: confirm with store' : `Delivery: ${quote.delivery_fee_omr} OMR`;
+      const total = document.createElement('div'); total.className = 'quote-total'; total.textContent = quote.grand_total_omr == null ? `Subtotal ${quote.subtotal_omr} OMR · Delivery pending` : `Total: ${quote.grand_total_omr} OMR`;
+      const note = document.createElement('p'); note.style.marginTop = '8px'; note.textContent = [quote.delivery_note, quote.price_note, quote.availability_note].filter(Boolean).join(' ' ) || 'Store confirmation is required.';
+      card.append(heading, intro, lines, subtotal, delivery, total, note); messages.appendChild(card); scrollBottom();
+    }
+    async function calculateCartQuote() {
+      if (!cart.size || busy) return;
+      setBusy(true); $('quoteBtn').textContent = 'Calculating…';
+      try {
+        const payload = { items: [...cart.values()].map(item => ({ product_id: item.product.id, quantity: item.quantity })), city: $('cityInput').value.trim() };
+        const result = await apiFetch(API.quote, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        latestQuote = { request: payload, quote: result.quote };
+        showQuotePreview(result.quote); $('draftBtn').disabled = false; showToast('Quote calculated. Delivery may still need store confirmation.');
+      } catch (error) { showToast(error.message || 'Could not calculate the quote.'); }
+      finally { $('quoteBtn').textContent = 'Calculate order quote'; setBusy(false); renderCart(); }
+    }
+    function showQuotePreview(quote) {
+      const target = $('quotePreview'); target.replaceChildren(); target.classList.remove('hidden');
+      const h = document.createElement('strong'); h.textContent = `Subtotal ${quote.subtotal_omr} OMR`;
+      const p = document.createElement('div'); p.style.cssText = 'font-size:9px;color:#c9c1a5;margin-top:4px';
+      p.textContent = quote.grand_total_omr == null ? 'Delivery is pending store confirmation.' : `Demo delivery ${quote.delivery_fee_omr} OMR · Total ${quote.grand_total_omr} OMR`;
+      target.append(h, p);
+    }
+    async function prepareDraft() {
+      if (!latestQuote || busy) return;
+      setBusy(true); $('draftBtn').textContent = 'Preparing…';
+      try {
+        const payload = { ...latestQuote.request, customer_name: $('customerName').value.trim() || null, phone: $('customerPhone').value.trim() || null };
+        const result = await apiFetch(API.draft, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        const info = $('draftResult'); info.classList.remove('hidden'); info.replaceChildren();
+        const strong = document.createElement('strong'); strong.textContent = `Demo draft ${result.draft_id}`;
+        const line = document.createElement('div'); line.style.marginTop = '4px'; line.textContent = 'Prepared in temporary memory only. Not sent to Wholesale Souq, Shopify or WhatsApp.';
+        info.append(strong, line); showToast('Demo order draft prepared. It has not been submitted.');
+      } catch (error) { showToast(error.message || 'Could not prepare the draft.'); }
+      finally { $('draftBtn').textContent = 'Prepare demo order draft'; setBusy(false); renderCart(); }
+    }
+    function setBusy(value) {
+      busy = value; sendBtn.disabled = value; attachBtn.disabled = value || !screenshotEnabled;
+      $('quoteBtn').disabled = value || cart.size === 0; $('draftBtn').disabled = value || cart.size === 0 || !latestQuote;
+      $('clearCartBtn').disabled = value || cart.size === 0;
+    }
+    async function checkStatus() {
+      $('catalogueStatus').textContent = 'Connecting to backend…';
+      $('statusDot').classList.add('off');
+      try {
+        // Check the API first so a catalogue/config error is not incorrectly shown as
+        // a completely offline backend.
+        const health = await apiFetch(API.health);
+        $('statusDot').classList.remove('off');
+        $('catalogueStatus').textContent = 'Backend online · checking catalogue…';
+        $('catalogueStatus').title = `API: ${API_BASE}`;
+
+        const [catalogueResult, infoResult] = await Promise.allSettled([
+          apiFetch(API.catalogue), apiFetch(API.info)
+        ]);
+        if (catalogueResult.status === 'fulfilled') {
+          const catalogue = catalogueResult.value;
+          $('catalogueStatus').textContent = catalogue.available
+            ? `Backend online · ${catalogue.product_count} catalogue products`
+            : 'Backend online · catalogue needs attention';
+          if (!catalogue.available) $('statusDot').classList.add('off');
+        } else {
+          $('catalogueStatus').textContent = 'Backend online · catalogue check failed';
+          $('catalogueStatus').title = catalogueResult.reason?.message || 'Catalogue endpoint error';
+          showToast(`Backend is online, but catalogue check failed: ${catalogueResult.reason?.message || 'Unknown error'}`);
+        }
+        if (infoResult.status === 'fulfilled') {
+          screenshotEnabled = !!infoResult.value.screenshot_ocr_configured;
+        } else {
+          screenshotEnabled = false;
+          console.warn('Demo configuration check failed:', infoResult.reason);
+        }
+        attachBtn.disabled = !screenshotEnabled;
+        attachBtn.title = screenshotEnabled ? 'Upload an order screenshot' : 'Set GEMINI_API_KEY in backend/.env to enable screenshot reading';
+        if (!health.llm_configured) showToast('Backend and catalogue are reachable. Add GROQ_API_KEYS to enable AI chat replies.');
+      } catch (error) {
+        $('catalogueStatus').textContent = 'Backend connection unavailable';
+        $('catalogueStatus').title = `${error.message || error} | Tried: ${API.health}`;
+        $('statusDot').classList.add('off');
+        attachBtn.disabled = true;
+        console.warn('Wholesale Souq backend connection check failed:', error);
+        showToast(`${error.message || 'Backend connection failed'} Open the demo from the FastAPI /demo URL.`);
+      }
+    }
+
+    sendBtn.addEventListener('click', () => sendMessage());
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
+    input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight,112)}px`; });
+    attachBtn.addEventListener('click', () => { if (screenshotEnabled) fileInput.click(); else showToast('Add GEMINI_API_KEY to backend/.env to enable screenshot reading.'); });
+    fileInput.addEventListener('change', () => { const file = fileInput.files?.[0]; if (file) uploadScreenshot(file); });
+    $('newChatBtn').addEventListener('click', () => { threadId = makeId(); messages.replaceChildren(welcome); welcome.classList.remove('hidden'); $('quotePreview').classList.add('hidden'); $('draftResult').classList.add('hidden'); showToast('New conversation started.'); });
+    $('quoteBtn').addEventListener('click', calculateCartQuote);
+    $('cityInput').addEventListener('input', () => { latestQuote = null; $('quotePreview').classList.add('hidden'); $('draftResult').classList.add('hidden'); renderCart(); });
+    $('draftBtn').addEventListener('click', prepareDraft);
+    $('clearCartBtn').addEventListener('click', () => { cart.clear(); latestQuote = null; renderCart(); $('quotePreview').classList.add('hidden'); $('draftResult').classList.add('hidden'); });
+    document.querySelectorAll('[data-action]').forEach(button => button.addEventListener('click', () => {
+      const action = button.dataset.action;
+      if (action === 'screenshot') { if (screenshotEnabled) fileInput.click(); else showToast('Add GEMINI_API_KEY to backend/.env to enable screenshot reading.'); }
+      else if (action === 'browse') browseProducts();
+      else sendMessage(button.dataset.prompt || '');
+    }));
+    renderCart(); checkStatus();
+  })();
+  </script>
+</body>
+</html>
