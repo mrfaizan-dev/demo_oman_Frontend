@@ -344,11 +344,11 @@ export function OrderDraftPanel({
           onClick={onPrepareDraft}
           className="w-full rounded-xl border border-line-strong bg-surface px-4 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-45"
         >
-          {draftBusy ? 'Preparing draft…' : 'Prepare demo order draft'}
+          {draftBusy ? 'Preparing draft…' : 'Prepare order draft'}
         </button>
 
         <p className="pt-0.5 text-[12px] leading-relaxed text-ink-muted">
-          Muscat/Barka uses the backend 2.900 OMR demo rule; other areas need store confirmation.
+          Muscat/Barka delivery is 2.900 OMR; other areas need store confirmation.
         </p>
       </div>
     </aside>

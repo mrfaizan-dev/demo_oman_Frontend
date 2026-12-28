@@ -12,7 +12,6 @@ interface CatalogueViewProps {
   cartMap: Map<string, CartItem>;
   onAddToCart: (product: Product, qty: number) => void;
   onChangeQuantity: (productId: string, delta: number) => void;
-  onOpenBackendModal: () => void;
 }
 
 type PackFilter = 'all' | PackTier | 'available';
@@ -30,7 +29,6 @@ export function CatalogueView({
   cartMap,
   onAddToCart,
   onChangeQuantity,
-  onOpenBackendModal,
 }: CatalogueViewProps) {
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<PackFilter>('all');
@@ -59,12 +57,8 @@ export function CatalogueView({
           setProducts(results);
           setLoadedMode('all');
         }
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'Unable to load products from the FastAPI backend.'
-        );
+      } catch {
+        setError('Server offline');
         setProducts([]);
       } finally {
         setLoading(false);
@@ -84,13 +78,9 @@ export function CatalogueView({
         setError(null);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch(() => {
         if (!active) return;
-        setError(
-          err instanceof Error
-            ? err.message
-            : 'Unable to load products from the FastAPI backend.'
-        );
+        setError('Server offline');
         setProducts([]);
         setLoading(false);
       });
@@ -123,7 +113,7 @@ export function CatalogueView({
                 Store catalogue
               </h1>
               <p className="mt-0.5 text-[13.5px] text-ink-secondary">
-                Live products from <span className="font-semibold text-forest">GET /products</span>
+                Live wholesale products
                 {backendStatus.catalogueCount != null && (
                   <span className="tabular-nums"> · {backendStatus.catalogueCount} items in file</span>
                 )}
@@ -231,29 +221,16 @@ export function CatalogueView({
             <div className="vip-card mx-auto max-w-lg rounded-2xl border border-line bg-surface p-8 text-center">
               <AlertCircle className="mx-auto h-7 w-7 text-warning" aria-hidden="true" />
               <h2 className="mt-3 text-[17px] font-bold text-ink">
-                Unable to load live catalogue
+                Server offline
               </h2>
-              <p className="mt-2 text-[14px] leading-relaxed text-ink-secondary">
-                {error}
-              </p>
-              <p className="mt-2 text-[13px] text-ink-muted">
-                No placeholder products or invented prices are shown when the backend is offline.
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex justify-center">
                 <button
                   type="button"
                   onClick={() => void loadProducts(query)}
                   className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-2.5 text-[14px] font-semibold text-white transition-colors hover:bg-forest-hover"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
-                  Retry connection
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenBackendModal}
-                  className="rounded-xl border border-line-strong px-5 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-surface-muted"
-                >
-                  Configure backend URL
+                  Retry
                 </button>
               </div>
             </div>

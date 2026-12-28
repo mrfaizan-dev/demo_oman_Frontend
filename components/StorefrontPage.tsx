@@ -91,7 +91,7 @@ const CATEGORIES: CategoryTile[] = [
     id: 'all',
     label: 'All Prices',
     labelAr: 'كل الأسعار',
-    subtitle: 'Open the full live FastAPI catalogue',
+    subtitle: 'Open the full live catalogue',
     tab: 'catalogue',
     prompt: null,
     Icon: LayoutGrid,
@@ -296,7 +296,7 @@ export function StorefrontPage() {
               Shop by Category
             </h2>
             <p className="mt-1 text-[14.5px] text-[#5C6661]">
-              Live prices and stock load directly from your Wholesale Souq backend.
+              Live prices and stock load directly from Wholesale Souq.
             </p>
           </div>
           <button
@@ -342,6 +342,10 @@ export function StorefrontPage() {
           })}
         </div>
       </section>
+
+      <footer className="border-t border-[#E8ECEA] bg-white px-5 py-5 text-center text-[13px] text-[#5C6661]">
+        Developed by Mr Faizan
+      </footer>
 
       {/* Corner AI Assistant Launcher (replaces floating WhatsApp logo) */}
       <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">

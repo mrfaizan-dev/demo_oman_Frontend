@@ -20,7 +20,7 @@ export function normalizeBaseUrl(raw: string): string {
 export function validateBackendUrl(raw: string): { valid: boolean; normalized: string; error?: string } {
   const cleaned = normalizeBaseUrl(raw);
   if (!cleaned) {
-    return { valid: false, normalized: '', error: 'Enter a valid http:// or https:// backend URL.' };
+    return { valid: false, normalized: '', error: 'Enter a valid http:// or https:// server URL.' };
   }
   try {
     const parsed = new URL(cleaned);
@@ -28,7 +28,7 @@ export function validateBackendUrl(raw: string): { valid: boolean; normalized: s
       return { valid: false, normalized: '', error: 'Only http:// and https:// URLs are supported.' };
     }
     if (!parsed.hostname) {
-      return { valid: false, normalized: '', error: 'Backend URL must include a hostname.' };
+      return { valid: false, normalized: '', error: 'Server URL must include a hostname.' };
     }
     return { valid: true, normalized: parsed.origin + (parsed.pathname === '/' ? '' : parsed.pathname.replace(/\/+$/, '')) };
   } catch {

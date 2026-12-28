@@ -31,7 +31,6 @@ import {
   ReceiptText,
   RefreshCw,
   RotateCcw,
-  Settings2,
   ShoppingBasket,
   Tag,
   Truck,
@@ -51,7 +50,6 @@ interface OrderDeskViewProps {
   onAddToCart: (product: Product, qty: number) => void;
   onChangeQuantity: (productId: string, delta: number) => void;
   onNewChat: () => void;
-  onOpenBackendModal: () => void;
   onRetryConnection: () => void;
   embedded?: boolean;
   extraToolbarLinks?: React.ReactNode;
@@ -102,7 +100,6 @@ export function OrderDeskView({
   onAddToCart,
   onChangeQuantity,
   onNewChat,
-  onOpenBackendModal,
   onRetryConnection,
   embedded = false,
   extraToolbarLinks,
@@ -162,10 +159,10 @@ export function OrderDeskView({
     backendStatus.state === 'online'
       ? `Connected · ${backendStatus.catalogueCount ?? 0} catalogue items`
       : backendStatus.state === 'degraded'
-        ? 'Backend online · check configuration'
+        ? 'Connected'
         : backendStatus.state === 'checking'
-          ? 'Connecting to FastAPI…'
-          : `Backend offline (${backendStatus.baseUrl})`;
+          ? 'Connecting…'
+          : 'Server offline';
 
   const exploreActions = QUICK_ACTIONS.filter((q) => q.group === 'explore');
   const orderActions = QUICK_ACTIONS.filter((q) => q.group === 'order');
@@ -174,19 +171,13 @@ export function OrderDeskView({
     <div className="flex h-full min-h-0 flex-col bg-canvas">
       {/* Crisp workspace connection strip */}
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2.5 sm:px-7">
-        <button
-          type="button"
-          onClick={onOpenBackendModal}
-          className="flex min-w-0 items-center gap-2.5 text-left text-[13.5px] text-ink-secondary transition-colors hover:text-forest"
-          title="Inspect backend endpoints or change URL"
-        >
+        <div className="flex min-w-0 items-center gap-2.5 text-left text-[13.5px] text-ink-secondary">
           <span
             aria-hidden="true"
             className={`h-2.5 w-2.5 shrink-0 rounded-full ${statusTone}`}
           />
           <span className="truncate font-semibold">{statusText}</span>
-          <Settings2 className="h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-        </button>
+        </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           {extraToolbarLinks}
@@ -265,7 +256,7 @@ export function OrderDeskView({
                     <div className="hidden divide-y divide-white/15 border-l border-white/15 pl-6 lg:block">
                       <div className="pb-3.5">
                         <p className="text-[15px] font-semibold text-gold">142-Item File</p>
-                        <p className="mt-0.5 text-[13px] text-white/75">Backed by your real FastAPI catalogue</p>
+                        <p className="mt-0.5 text-[13px] text-white/75">Live wholesale catalogue</p>
                       </div>
                       <div className="py-3.5">
                         <p className="text-[15px] font-semibold text-gold">OMR Pricing</p>
@@ -282,25 +273,9 @@ export function OrderDeskView({
 
               {/* Honest offline alert when local FastAPI isn't running */}
               {backendStatus.state === 'offline' && (
-                <div className="vip-card flex flex-col items-start justify-between gap-3 rounded-xl border border-warning/35 bg-warning-soft px-4 py-3.5 sm:flex-row sm:items-center">
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
-                    <div>
-                      <p className="text-[13.5px] font-bold text-ink">
-                        FastAPI backend is offline at {backendStatus.baseUrl}
-                      </p>
-                      <p className="mt-0.5 text-[12.5px] leading-relaxed text-ink-secondary">
-                        No fake products, prices, or stock are shown. Start FastAPI on port 8800 or update the URL.
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={onOpenBackendModal}
-                    className="shrink-0 whitespace-nowrap rounded-lg border border-warning/40 bg-surface px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-surface-muted"
-                  >
-                    Configure URL
-                  </button>
+                <div className="vip-card flex items-center gap-2.5 rounded-xl border border-warning/35 bg-warning-soft px-4 py-3.5">
+                  <AlertCircle className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
+                  <p className="text-[13.5px] font-bold text-ink">Server offline</p>
                 </div>
               )}
 

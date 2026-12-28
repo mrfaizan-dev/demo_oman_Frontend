@@ -443,10 +443,7 @@ export function WhatsAppPage() {
         catalogueCount: null,
         catalogueError: null,
         screenshotEnabled: false,
-        errorMessage:
-          err instanceof Error
-            ? err.message
-            : `Cannot reach backend at ${probeClient.baseUrl}.`,
+        errorMessage: 'Server offline',
         lastCheckedAt: new Date().toISOString(),
       };
     }
@@ -597,9 +594,7 @@ export function WhatsAppPage() {
           role: 'assistant',
           kind: 'error',
           text:
-            err instanceof Error
-              ? err.message
-              : 'Could not reach the Wholesale Souq backend.',
+            err instanceof Error ? err.message : 'Server offline',
         });
       } finally {
         setBusy(false);
@@ -734,7 +729,7 @@ export function WhatsAppPage() {
         ? 'limited mode'
         : backendStatus.state === 'checking'
           ? 'connecting…'
-          : 'offline';
+          : 'Server offline';
 
   return (
     <div className="flex h-dvh w-full items-center justify-center bg-[#070E12]">
@@ -843,7 +838,7 @@ export function WhatsAppPage() {
                       className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-[14px] text-[#E9EDEF] hover:bg-[#182229]"
                     >
                       <Settings2 className="h-4 w-4 text-[#AEBAC1]" aria-hidden="true" />
-                      <span>Backend URL</span>
+                      <span>Server</span>
                     </button>
                     <div className="my-1 border-t border-white/10" />
                     <Link
@@ -928,10 +923,10 @@ export function WhatsAppPage() {
             {/* Quiet status notice matching WhatsApp info strip */}
             <div className="mx-auto max-w-[340px] rounded-lg bg-[#182229]/95 px-3.5 py-2 text-center text-[11.5px] leading-relaxed text-[#FFD279]/90 shadow-sm">
               {backendStatus.state === 'online'
-                ? `Connected to Wholesale Souq backend (${backendStatus.catalogueCount ?? 0} catalogue items). Confirm final stock and delivery with the store.`
+                ? `Connected (${backendStatus.catalogueCount ?? 0} catalogue items). Confirm final stock and delivery with the store.`
                 : backendStatus.state === 'checking'
-                  ? 'Connecting to Wholesale Souq backend…'
-                  : 'Backend is currently offline. Tap the menu icon (⋮) → Backend URL to connect FastAPI.'}
+                  ? 'Connecting…'
+                  : 'Server offline'}
             </div>
 
             {/* Chat messages */}
@@ -1103,6 +1098,10 @@ export function WhatsAppPage() {
             <SendHorizontal className="h-5 w-5" aria-hidden="true" />
           </button>
         </footer>
+
+        <div className="shrink-0 bg-[#182229] py-1 text-center text-[11px] text-[#8696A0]">
+          Developed by Mr Faizan
+        </div>
 
         {/* Dark WhatsApp-styled Order Draft Bottom Sheet */}
         <AnimatePresence>

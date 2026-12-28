@@ -4,18 +4,18 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Wholesale Souq Order Desk',
   description:
-    'Premium bilingual Arabic/English wholesale produce ordering assistant connected to the Wholesale Souq FastAPI backend.',
+    'Premium bilingual Arabic/English wholesale produce ordering assistant.',
   openGraph: {
     title: 'Wholesale Souq Order Desk',
     description:
-      'Premium bilingual Arabic/English wholesale produce ordering assistant connected to the Wholesale Souq FastAPI backend.',
+      'Premium bilingual Arabic/English wholesale produce ordering assistant.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Wholesale Souq Order Desk',
     description:
-      'Premium bilingual Arabic/English wholesale produce ordering assistant connected to the Wholesale Souq FastAPI backend.',
+      'Premium bilingual Arabic/English wholesale produce ordering assistant.',
   },
 };
 

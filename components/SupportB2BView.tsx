@@ -79,7 +79,7 @@ export function SupportB2BView({ busy, onDispatchToChat }: SupportB2BViewProps) 
             Wholesale enquiries & support
           </h1>
           <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-ink-secondary">
-            Submit structured restaurant, hotel, or return requests directly through the Wholesale Souq assistant using your backend’s existing prompts and guardrails.
+            Submit structured restaurant, hotel, or return requests directly through the Wholesale Souq assistant.
           </p>
         </div>
 

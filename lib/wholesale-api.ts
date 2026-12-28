@@ -51,17 +51,9 @@ async function apiFetch<T>(
   } catch (err) {
     clearTimeout(timer);
     if (err instanceof DOMException && err.name === 'AbortError') {
-      throw new WholesaleApiError(
-        `Request timed out while contacting ${baseUrl}. Check that FastAPI is responding.`,
-        url,
-        { isNetworkError: true }
-      );
+      throw new WholesaleApiError('Server offline', url, { isNetworkError: true });
     }
-    throw new WholesaleApiError(
-      `Cannot reach the backend at ${baseUrl}. Ensure FastAPI is running and CORS allows this origin.`,
-      url,
-      { isNetworkError: true }
-    );
+    throw new WholesaleApiError('Server offline', url, { isNetworkError: true });
   } finally {
     clearTimeout(timer);
   }

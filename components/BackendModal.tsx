@@ -65,7 +65,7 @@ function BackendModalBody({
     event.preventDefault();
     const check = validateBackendUrl(urlDraft);
     if (!check.valid) {
-      setValidationError(check.error || 'Enter a valid backend URL.');
+      setValidationError(check.error || 'Enter a valid server URL.');
       return;
     }
     setValidationError(null);
@@ -84,44 +84,44 @@ function BackendModalBody({
               <div className="flex items-center gap-2.5">
                 <Server className="h-5 w-5 text-forest" aria-hidden="true" />
                 <h2 id="backend-modal-title" className="text-[17px] font-bold text-ink">
-                  FastAPI Backend Connection
+                  Server Settings
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close connection settings"
+                aria-label="Close server settings"
                 className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-secondary hover:bg-surface-muted hover:text-ink"
               >
                 <X className="h-4.5 w-4.5" aria-hidden="true" />
               </button>
             </div>
 
-            <p className="mt-2 text-[13.5px] leading-relaxed text-ink-secondary">
-              Connects directly to your existing FastAPI service without modifying backend logic or exposing API keys.
-            </p>
-
-            {/* Endpoint checks */}
+            {/* Connection checks */}
             <div className="mt-4 divide-y divide-line rounded-xl border border-line bg-canvas px-4 py-1 text-[13px]">
-              <StatusRow label="GET /health" ok={status.healthOk} detail={status.healthOk ? 'Reachable' : 'Unreachable'} />
               <StatusRow
-                label="GET /catalogue/status"
+                label="Server"
+                ok={status.healthOk}
+                detail={status.healthOk ? 'Online' : 'Server offline'}
+              />
+              <StatusRow
+                label="Catalogue"
                 ok={status.catalogueAvailable}
                 detail={
                   status.catalogueAvailable
                     ? `${status.catalogueCount ?? 0} products loaded`
-                    : status.catalogueError || 'Unavailable'
+                    : 'Unavailable'
                 }
               />
               <StatusRow
-                label="GET /demo/info (OCR)"
+                label="Screenshot OCR"
                 ok={status.screenshotEnabled}
-                detail={status.screenshotEnabled ? 'Screenshot OCR ready' : 'Needs GEMINI_API_KEY on backend'}
+                detail={status.screenshotEnabled ? 'Ready' : 'Unavailable'}
               />
               <StatusRow
-                label="LLM Chat Key"
+                label="Assistant"
                 ok={status.llmConfigured}
-                detail={status.llmConfigured ? 'Configured on server' : 'Add GROQ_API_KEYS in backend/.env'}
+                detail={status.llmConfigured ? 'Ready' : 'Unavailable'}
               />
             </div>
 
@@ -131,14 +131,14 @@ function BackendModalBody({
                   htmlFor="backend-base-url"
                   className="mb-1.5 block text-[13.5px] font-semibold text-ink"
                 >
-                  Backend base URL
+                  Server URL
                 </label>
                 <input
                   id="backend-base-url"
                   type="url"
                   value={urlDraft}
                   onChange={(e) => setUrlDraft(e.target.value)}
-                  placeholder="http://127.0.0.1:8800"
+                  placeholder="https://"
                   className="w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-[14px] text-ink placeholder:text-ink-muted focus:border-forest focus:outline-none"
                 />
                 {validationError && (
@@ -155,7 +155,7 @@ function BackendModalBody({
                   }}
                   className="text-[13px] font-semibold text-ink-secondary underline-offset-2 hover:text-forest hover:underline"
                 >
-                  Reset to 127.0.0.1:8800
+                  Reset default
                 </button>
                 <div className="flex items-center gap-2">
                   <button
@@ -170,15 +170,11 @@ function BackendModalBody({
                     type="submit"
                     className="rounded-xl bg-forest px-5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-forest-hover"
                   >
-                    Connect
+                    Save
                   </button>
                 </div>
               </div>
             </form>
-
-            <p className="mt-4 border-t border-line pt-3 text-[12.5px] leading-relaxed text-ink-muted">
-              For Vercel deployment, set <span className="font-semibold text-ink-secondary">NEXT_PUBLIC_WHOLESALE_API_BASE_URL</span> in your Vercel project settings, or append <span className="font-semibold text-ink-secondary">?api=https://your-fastapi-url</span> to the URL.
-            </p>
     </motion.div>
   );
 }

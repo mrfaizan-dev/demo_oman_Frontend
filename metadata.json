@@ -1,6 +1,6 @@
 {
   "name": "Wholesale Souq Order Desk",
-  "description": "Premium bilingual Arabic/English wholesale produce ordering assistant connected to the Wholesale Souq FastAPI backend.",
+  "description": "Premium bilingual Arabic/English wholesale produce ordering assistant.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

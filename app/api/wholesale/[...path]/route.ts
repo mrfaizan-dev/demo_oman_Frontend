@@ -145,15 +145,9 @@ async function handleProxy(
     });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') {
-      return NextResponse.json(
-        { detail: 'Wholesale Souq backend request timed out.' },
-        { status: 504 }
-      );
+      return NextResponse.json({ detail: 'Server offline' }, { status: 504 });
     }
-    return NextResponse.json(
-      { detail: 'Could not reach the Wholesale Souq FastAPI backend from the server.' },
-      { status: 502 }
-    );
+    return NextResponse.json({ detail: 'Server offline' }, { status: 502 });
   } finally {
     clearTimeout(timer);
   }

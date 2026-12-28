@@ -31,7 +31,7 @@ import { OrderDraftPanel } from './OrderDraftPanel';
 import { BackendModal } from './BackendModal';
 
 import Link from 'next/link';
-import { Maximize2, MessageCircle, Store, X } from 'lucide-react';
+import { Maximize2, MessageCircle, Settings2, Store, X } from 'lucide-react';
 
 const MOBILE_TABS: Array<{ id: WorkspaceTab; label: string }> = [
   { id: 'chat', label: 'Order Desk' },
@@ -181,10 +181,7 @@ export function WholesaleApp({
         catalogueCount: null,
         catalogueError: null,
         screenshotEnabled: false,
-        errorMessage:
-          err instanceof Error
-            ? err.message
-            : `Cannot reach backend at ${probeClient.baseUrl}.`,
+        errorMessage: 'Server offline',
         lastCheckedAt: new Date().toISOString(),
       };
     }
@@ -457,10 +454,10 @@ export function WholesaleApp({
         phone: customerPhone.trim() || null,
       });
       setDraftResult(response);
-      showToast(`Demo draft ${response.draft_id} prepared.`);
+      showToast(`Order draft ${response.draft_id} prepared.`);
     } catch (err) {
       const msg =
-        err instanceof Error ? err.message : 'Could not prepare the demo draft.';
+        err instanceof Error ? err.message : 'Could not prepare the order draft.';
       setDraftError(msg);
       showToast(msg);
     } finally {
@@ -481,7 +478,7 @@ export function WholesaleApp({
     (nextUrl: string) => {
       setApiBaseUrl(nextUrl);
       setBackendModalOpen(false);
-      showToast(`Connecting to ${nextUrl}…`);
+      showToast('Connecting…');
       void checkBackendStatus(nextUrl);
     },
     [checkBackendStatus, showToast]
@@ -639,7 +636,6 @@ export function WholesaleApp({
               onAddToCart={handleAddToCart}
               onChangeQuantity={handleChangeQuantity}
               onNewChat={handleNewChat}
-              onOpenBackendModal={() => setBackendModalOpen(true)}
               onRetryConnection={() => void checkBackendStatus()}
               embedded={embedded}
               extraToolbarLinks={
@@ -671,7 +667,6 @@ export function WholesaleApp({
               cartMap={cartMap}
               onAddToCart={handleAddToCart}
               onChangeQuantity={handleChangeQuantity}
-              onOpenBackendModal={() => setBackendModalOpen(true)}
             />
           )}
 
@@ -684,7 +679,6 @@ export function WholesaleApp({
               lastError={lastScreenshotError}
               onUploadScreenshot={handleUploadScreenshot}
               onAddConfirmed={handleAddToCart}
-              onOpenBackendModal={() => setBackendModalOpen(true)}
             />
           )}
 
@@ -703,6 +697,19 @@ export function WholesaleApp({
           </div>
         )}
       </main>
+
+      <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-surface px-4 py-1.5 text-[12px] text-ink-muted sm:px-7">
+        <span>Developed by Mr Faizan</span>
+        <button
+          type="button"
+          onClick={() => setBackendModalOpen(true)}
+          aria-label="Server settings"
+          title="Server settings"
+          className="inline-flex h-6 w-6 items-center justify-center rounded-md text-ink-muted transition-colors hover:bg-surface-muted hover:text-forest"
+        >
+          <Settings2 className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+      </footer>
 
       {/* Slide-over Order Draft drawer */}
       <AnimatePresence>
